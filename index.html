@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Findora | Worldwide Marketplace</title>
+<style>
+:root{--green:#123b32;--green2:#1e6652;--lime:#d7f36b;--ink:#17231f;--muted:#66736d;--paper:#f5f7f3;--white:#fff;--line:#e3e9e2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--green);color:white;padding:18px max(5vw,18px) 64px}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-weight:850;letter-spacing:-.5px;font-size:18px}.brand span{color:var(--lime)}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{max-width:1120px;margin:55px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2.5px;margin:14px 0}
+.hero p{color:#d8e5dd;max-width:560px;line-height:1.7}
+.searchbox{background:white;padding:10px;border-radius:16px;display:flex;gap:8px;max-width:650px;margin-top:26px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:13px;width:100%;background:white;color:var(--ink)}
+.searchbox input{border:0;min-width:0}.btn{border:0;border-radius:10px;padding:13px 17px;background:var(--lime);color:var(--green);font-weight:800;cursor:pointer}
+.hero-card{background:#214d40;border:1px solid #3c695b;border-radius:24px;padding:25px;transform:rotate(2deg)}
+.hero-card .big{font-size:48px}.hero-card h3{font-size:23px;margin:8px 0}.hero-card p{font-size:14px}
+main{max-width:1120px;margin:0 auto;padding:38px 18px 70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:18px 0}
+h2{font-size:28px;letter-spacing:-.8px;margin:0 0 7px}.sub{color:var(--muted);margin:0;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category,.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.category{cursor:pointer;text-align:left}.category:hover,.card:hover{border-color:#9ebba9}
+.icon{font-size:27px}.category strong{display:block;margin:9px 0 4px}.category small{color:var(--muted)}
+.toolbar{display:flex;gap:10px;align-items:center;margin:22px 0}.toolbar input{max-width:360px}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card h3{margin:8px 0 5px}.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.badge{display:inline-block;background:#edf7e8;color:#315d37;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800}
+.card .actions{display:flex;gap:8px;margin-top:14px}.secondary{background:white;border:1px solid var(--line);color:var(--green)}
+section.block{margin-top:55px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form{display:grid;gap:12px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;font-weight:700;display:grid;gap:6px}
+.plan{background:var(--green);color:white;border-radius:20px;padding:25px}.plan p{color:#d8e5dd;line-height:1.6}.price{font-size:34px;font-weight:850}.plan ul{padding-left:20px;line-height:1.9;color:#e5eee8}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{background:#102c25;color:#d7e4dc;padding:28px 18px;text-align:center;font-size:13px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd7cc;border-radius:14px;grid-column:1/-1}
+.hidden{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;margin-top:38px}.hero-card{transform:none}.grid{grid-template-columns:repeat(2,1fr)}.listings{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{gap:18px}nav a{margin-left:8px;font-size:12px}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">FIND<span>ORA</span></div><div><a href="#services">Services</a><a href="#properties">Property</a><a href="#listings">Find help</a><a href="#accounts">Create account</a><a href="#register">List your business</a></div></nav>
+<div class="hero">
+<div><div class="eyebrow">A worldwide services & property marketplace</div><h1>Find trusted services and properties, wherever you are.</h1><p>Discover local professionals, homes for rent or sale, land and businesses across countries and cities. Search by location and contact advertisers directly.</p>
+<div class="searchbox"><input id="heroSearch" placeholder="Try barber, plumber, house for rent..."><button class="btn" onclick="searchFromHero()">Search</button></div>
+</div>
+<div class="hero-card"><div class="big">🛠️</div><h3>Good work starts with the right connection.</h3><p>For homes, shops and everyday jobs. Start with local providers and grow the directory community by community.</p></div>
+</div>
+</header>
+<main>
+<section id="services">
+<div class="section-head"><div><h2>Browse services</h2><p class="sub">Choose a category, then search in your country and city.</p></div></div>
+<div class="grid" id="categories">
+<button class="category" onclick="chooseCategory('Barber')"><span class="icon">💈</span><strong>Barbers</strong><small>Haircuts and grooming</small></button>
+<button class="category" onclick="chooseCategory('Plumber')"><span class="icon">🚰</span><strong>Plumbers</strong><small>Leaks and pipe repairs</small></button>
+<button class="category" onclick="chooseCategory('Electrician')"><span class="icon">💡</span><strong>Electricians</strong><small>Wiring and repairs</small></button>
+<button class="category" onclick="chooseCategory('Mechanic')"><span class="icon">🚗</span><strong>Mechanics</strong><small>Vehicle maintenance</small></button>
+<button class="category" onclick="chooseCategory('Tailor')"><span class="icon">🧵</span><strong>Tailors</strong><small>Clothing and alterations</small></button>
+<button class="category" onclick="chooseCategory('Cleaner')"><span class="icon">🧹</span><strong>Cleaners</strong><small>Home and office cleaning</small></button>
+<button class="category" onclick="chooseCategory('Painter')"><span class="icon">🖌️</span><strong>Painters</strong><small>Painting and decoration</small></button>
+<button class="category" onclick="chooseCategory('Other')"><span class="icon">🔧</span><strong>Other services</strong><small>More local professionals</small></button>
+</div>
+</section>
+<section class="block" id="accommodation">
+<div class="section-head"><div><h2>Hotels & accommodation</h2><p class="sub">Find places to stay around the world.</p></div></div>
+<div class="grid">
+<button class="category" onclick="chooseCategory('Hotel')"><span class="icon">🏨</span><strong>Hotels</strong><small>Rooms and hotel stays</small></button>
+<button class="category" onclick="chooseCategory('Resort')"><span class="icon">🏝️</span><strong>Resorts</strong><small>Holiday and leisure stays</small></button>
+<button class="category" onclick="chooseCategory('Guest house')"><span class="icon">🛏️</span><strong>Guest houses & B&Bs</strong><small>Guest houses and bed and breakfast</small></button>
+<button class="category" onclick="chooseCategory('Short-let apartment')"><span class="icon">🏢</span><strong>Short-let apartments</strong><small>Serviced and holiday apartments</small></button>
+<button class="category" onclick="chooseCategory('Motel')"><span class="icon">🚘</span><strong>Motels & lodges</strong><small>Motels, lodges and hostels</small></button>
+<button class="category" onclick="chooseCategory('Event centre')"><span class="icon">🎉</span><strong>Event centres</strong><small>Venues and halls</small></button>
+</div></section>
+<section class="block" id="properties">
+<div class="section-head"><div><h2>Property marketplace</h2><p class="sub">Browse homes, apartments, land and commercial property for rent or sale.</p></div></div>
+<div class="grid">
+<button class="category" onclick="chooseCategory('House for rent')"><span class="icon">🏠</span><strong>Houses for rent</strong><small>Homes and apartments</small></button>
+<button class="category" onclick="chooseCategory('House for sale')"><span class="icon">🏡</span><strong>Houses for sale</strong><small>Buy a home</small></button>
+<button class="category" onclick="chooseCategory('Land for sale')"><span class="icon">🌳</span><strong>Land for sale</strong><small>Residential and commercial</small></button>
+<button class="category" onclick="chooseCategory('Commercial property')"><span class="icon">🏢</span><strong>Commercial property</strong><small>Shops and office spaces</small></button>
+</div></section>
+<section class="block" id="listings">
+<div class="section-head"><div><h2>Explore local providers</h2><p class="sub">Explore providers by country and city. Sample listings are clearly marked.</p></div></div>
+<div class="toolbar"><input id="filterText" placeholder="Search service, business or city..." oninput="renderListings()"><select id="filterCountry" onchange="renderListings()"><option value="">All countries</option></select><select id="filterCategory" onchange="renderListings()"><option value="">All categories</option><option>Barber</option><option>Plumber</option><option>Electrician</option><option>Mechanic</option><option>Tailor</option><option>Cleaner</option><option>Painter</option><option>Hotel</option><option>Resort</option><option>Guest house</option><option>Short-let apartment</option><option>Motel</option><option>Event centre</option><option>House for rent</option><option>House for sale</option><option>Land for sale</option><option>Commercial property</option><option>Real estate agent</option><option>Other</option></select></div>
+<div class="listings" id="listingGrid"></div>
+</section>
+
+<section class="block two" id="accounts">
+<div class="panel">
+<h2>Create an account</h2>
+<p class="sub">People can choose how they want to use the platform: as a customer looking for help, or as a service provider offering a service.</p>
+<form id="accountForm">
+<label>Full name<input name="fullName" required placeholder="Enter your name"></label>
+<label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+<label>Create password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+<label>Country<select name="country" class="country-select" required><option value="">Choose your country</option></select></label>
+<label>Account type<select name="role" required><option value="">Choose account type</option><option value="Customer">Customer — I want to find services</option><option value="Service Provider">Service provider — I want to list my business</option></select></label>
+<button class="btn" type="submit">Create demo account</button>
+</form>
+<p class="note">Prototype only: this form demonstrates the sign-up flow. It does not create a secure online account or send details to a server. Do not enter a real password here.</p>
+<div id="accountNotice" class="note" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h2>Member access</h2>
+<p class="sub">A full version will let members sign in, manage their details and access the right dashboard.</p>
+<div class="card" style="margin-top:16px"><span class="badge">CUSTOMER ACCOUNT</span><h3>Find services</h3><p>Save providers, contact artisans and manage service enquiries.</p></div>
+<div class="card" style="margin-top:12px"><span class="badge">PROVIDER ACCOUNT</span><h3>Grow your business</h3><p>Create a business profile, update contact details and manage listing visibility.</p></div>
+<p class="note">Secure login, password recovery, email/phone verification and shared online accounts require a backend service. We'll connect those before launch.</p>
+</div>
+</section>
+
+<section class="block two">
+<div class="panel" id="register"><h2>List your business</h2><p class="sub">Advertise a service, property for rent or sale, or a professional business from any country. This prototype saves entries only in this browser on this device.</p>
+<form id="businessForm">
+<label>Listing or business title<input name="name" required placeholder="e.g. Enoch Mobile Barber / 2-bedroom flat for rent"></label>
+<div class="formrow"><label>Country<select name="country" class="country-select" required><option value="">Choose country</option></select></label><label>City / town<input name="area" required placeholder="e.g. London, Lagos, Toronto"></label></div>
+<div class="formrow"><label>Service category<select name="category" required><option value="">Choose one</option><option>Barber</option><option>Plumber</option><option>Electrician</option><option>Mechanic</option><option>Tailor</option><option>Cleaner</option><option>Painter</option><option>Hotel</option><option>Resort</option><option>Guest house</option><option>Short-let apartment</option><option>Motel</option><option>Event centre</option><option>Other</option></select></label><label>Currency<select name="currency" required><option value="NGN">NGN — Nigerian naira (₦)</option><option value="USD">USD — US dollar ($)</option><option value="GBP">GBP — British pound (£)</option><option value="EUR">EUR — Euro (€)</option><option value="CAD">CAD — Canadian dollar (C$)</option><option value="GHS">GHS — Ghanaian cedi (GH₵)</option><option value="ZAR">ZAR — South African rand (R)</option><option value="INR">INR — Indian rupee (₹)</option><option value="KES">KES — Kenyan shilling (KSh)</option><option value="AUD">AUD — Australian dollar (A$)</option><option value="Other">Other currency</option></select></label></div>
+<div class="formrow"><label>WhatsApp number<input name="phone" required inputmode="tel" placeholder="e.g. 2348012345678"></label><label>Price guide (optional)<input name="price" placeholder="e.g. From ₦3,000"></label></div>
+<label>Describe your service or property<textarea name="description" rows="3" placeholder="Describe the service, property, features, bedrooms, condition, terms, etc."></textarea></label>
+<label>Photo link (optional)<input name="photo" type="url" placeholder="https://... (public image link)"></label>
+<button class="btn" type="submit">Add my listing</button>
+</form><p class="note">Only submit contact details you are authorised to publish. This prototype saves listings only in this browser. They are not published to other users until we connect the shared database. For property adverts, only post listings you are authorised to advertise. Never pay a deposit before verifying the property and advertiser.</p></div>
+<div class="plan"><div class="eyebrow">Grow your visibility</div><h2>Premium business listing</h2><div class="price">Coming soon</div><p>Premium is planned for providers who want extra visibility. Basic listings should remain free while the directory grows.</p><ul><li>Featured placement in search</li><li>Premium badge on profile</li><li>More photos and business details</li><li>Promotional offers</li></ul><button class="btn" onclick="alert('Premium payments are not connected in this demo. Do not send money yet. A secure payment system must be set up before accepting subscriptions.')">Premium details</button><p class="note" style="color:#d8e5dd">Demo only: no payments are collected. We must connect a secure payment provider and backend before selling subscriptions.</p></div>
+</section>
+<section class="block panel"><h2>Built for different countries</h2><p class="sub">Choose from countries around the world and enter your city or town. Providers can select the currency they use. The current prototype supports country and city filtering; automatic exchange rates, translated pages, international payments and live maps will be added when the online platform is connected.</p></section>
+<section class="block panel"><h2>How it works</h2><div class="grid"><div><strong>1. Search</strong><p class="sub">Choose the service and area you need.</p></div><div><strong>2. Compare</strong><p class="sub">Review provider details and price information.</p></div><div><strong>3. Contact</strong><p class="sub">Message the provider directly to agree on the job.</p></div><div><strong>4. Stay safe</strong><p class="sub">Check identity, agree on price and avoid paying strangers upfront.</p></div></div></section>
+</main>
+<footer>© <span id="year"></span> Findora · Connecting customers, service providers, businesses and property professionals worldwide.</footer>
+<script>
+
+const countryCodes="AF,AL,DZ,AS,AD,AO,AI,AQ,AG,AR,AM,AW,AU,AT,AZ,BS,BH,BD,BB,BY,BE,BZ,BJ,BM,BT,BO,BQ,BA,BW,BV,BR,IO,BN,BG,BF,BI,CV,KH,CM,CA,KY,CF,TD,CL,CN,CX,CC,CO,KM,CG,CD,CK,CR,HR,CU,CW,CY,CZ,CI,DK,DJ,DM,DO,EC,EG,SV,GQ,ER,EE,SZ,ET,FK,FO,FJ,FI,FR,GF,PF,TF,GA,GM,GE,DE,GH,GI,GR,GL,GD,GP,GU,GT,GG,GN,GW,GY,HT,HM,VA,HN,HK,HU,IS,IN,ID,IR,IQ,IE,IM,IL,IT,JM,JP,JE,JO,KZ,KE,KI,KP,KR,KW,KG,LA,LV,LB,LS,LR,LY,LI,LT,LU,MO,MG,MW,MY,MV,ML,MT,MH,MQ,MR,MU,YT,MX,FM,MD,MC,MN,ME,MS,MA,MZ,MM,NA,NR,NP,NL,NC,NZ,NI,NE,NG,NU,NF,MK,MP,NO,OM,PK,PW,PS,PA,PG,PY,PE,PH,PN,PL,PT,PR,QA,RO,RU,RW,RE,BL,SH,KN,LC,MF,PM,VC,WS,SM,ST,SA,SN,RS,SC,SL,SG,SX,SK,SI,SB,SO,ZA,GS,SS,ES,LK,SD,SR,SJ,SE,CH,SY,TW,TJ,TZ,TH,TL,TG,TK,TO,TT,TN,TM,TC,TV,TR,UG,UA,AE,GB,US,UM,UY,UZ,VU,VE,VN,VG,VI,WF,EH,YE,ZM,ZW,AX".split(",");
+const countryNames=new Intl.DisplayNames(["en"],{type:"region"});
+function populateCountries(){
+ const options=countryCodes.map(code=>({code,name:countryNames.of(code)})).sort((a,b)=>a.name.localeCompare(b.name));
+ document.querySelectorAll(".country-select").forEach(sel=>{const first=sel.querySelector("option")?.outerHTML||'<option value="">Choose country</option>';sel.innerHTML=first+options.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join("");});
+ const filter=document.getElementById("filterCountry");filter.innerHTML='<option value="">All countries</option>'+options.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join("");
+}
+populateCountries();
+
+const samples=[
+{name:"Sample 2-bedroom apartment for rent",category:"House for rent",area:"Lagos",country:"Nigeria",currency:"NGN",phone:"",price:"Contact advertiser",description:"Illustrative sample only. Verify ownership and inspect before paying.",demo:true},
+{name:"Sample family home for sale",category:"House for sale",area:"London",country:"United Kingdom",currency:"GBP",phone:"",price:"Contact advertiser",description:"Illustrative sample only. Verify the agent and property documents independently.",demo:true},
+{name:"Demo Barber Listing",category:"Barber",area:"Lagos",country:"Nigeria",currency:"NGN",phone:"",price:"Contact for price",description:"Example only — replace with a real provider who has agreed to be listed.",demo:true},
+{name:"Demo Plumbing Service",category:"Plumber",area:"London",country:"United Kingdom",currency:"GBP",phone:"",price:"Request a quote",description:"Example only — replace with a real provider who has agreed to be listed.",demo:true},
+{name:"Demo Electrical Service",category:"Electrician",area:"Toronto",country:"Canada",currency:"CAD",phone:"",price:"Request a quote",description:"Example only — replace with a real provider who has agreed to be listed.",demo:true}
+];
+function getListings(){try{return JSON.parse(localStorage.getItem("artisanListings")||"[]")}catch(e){return []}}
+function renderListings(){
+ const q=(document.getElementById("filterText").value||"").toLowerCase(),cat=document.getElementById("filterCategory").value,country=document.getElementById("filterCountry").value;
+ const all=[...getListings(),...samples].filter(x=>(!cat||x.category===cat)&&(!country||x.country===country)&&(!q||[x.name,x.category,x.area,x.country,x.description].join(" ").toLowerCase().includes(q)));
+ const grid=document.getElementById("listingGrid");
+ if(!all.length){grid.innerHTML='<div class="empty">No matching providers yet. Try another search or add a listing.</div>';return}
+ grid.innerHTML=all.map(x=>`<article class="card">${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.name)}" style="width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px">`:""}<span class="badge">${esc(x.category)}${x.demo?" · SAMPLE":""}</span><h3>${esc(x.name)}</h3><p>📍 ${esc(x.area)}${x.country?", "+esc(x.country):""} · ${esc(x.price||"Contact for price")}</p><p>${esc(x.description||"Local service provider.")}</p><div class="actions">${x.phone?`<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(x.phone.replace(/\D/g,''))}">WhatsApp</a>`:`<span class="note">Contact details unavailable</span>`}</div></article>`).join("");
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function chooseCategory(c){document.getElementById("filterCategory").value=c;document.getElementById("listings").scrollIntoView({behavior:"smooth"});renderListings()}
+function searchFromHero(){document.getElementById("filterText").value=document.getElementById("heroSearch").value;document.getElementById("listings").scrollIntoView({behavior:"smooth"});renderListings()}
+document.getElementById("businessForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.target),x=Object.fromEntries(f.entries());
+ x.phone=x.phone.replace(/[^0-9]/g,"");
+ if(x.phone.length<10){alert("Please enter a valid phone or WhatsApp number, including country code where possible.");return}
+ const arr=getListings();arr.unshift(x);localStorage.setItem("artisanListings",JSON.stringify(arr));e.target.reset();renderListings();alert("Your listing has been saved on this device only. It is not yet visible to other people online.");
+});
+
+document.getElementById("accountForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const role=f.get("role");
+ document.getElementById("accountNotice").textContent =
+   "Demo sign-up completed for a "+role+". This is saved only as a demonstration in this page session; no password was stored. Real online accounts need secure server-side authentication.";
+ e.target.reset();
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();renderListings();
+</script>
+</body></html>
